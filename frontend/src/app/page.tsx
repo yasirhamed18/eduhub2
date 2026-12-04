@@ -13,6 +13,7 @@ import type { Resource } from '@/types';
 export default function HomePage() {
   const { categories } = useCategories();
   const { resources, loading, updateResource } = useResources();
+
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Resource[] | null>(null);
   const [searching, setSearching] = useState(false);
@@ -29,14 +30,20 @@ export default function HomePage() {
     const t = setTimeout(async () => {
       try {
         const res = await api.get<{ resources: Resource[] }>(
-         `/resources?q=${encodeURIComponent(query.trim())}`
+          `/resources?q=${encodeURIComponent(query.trim())}`
         );
 
-        if (!cancelled) setResults(res.resources);
+        if (!cancelled) {
+          setResults(res.resources);
+        }
       } catch {
-        if (!cancelled) setResults([]);
+        if (!cancelled) {
+          setResults([]);
+        }
       } finally {
-        if (!cancelled) setSearching(false);
+        if (!cancelled) {
+          setSearching(false);
+        }
       }
     }, 300);
 
@@ -46,15 +53,29 @@ export default function HomePage() {
     };
   }, [query]);
 
-  const handleLikeUpdate = (id: number, liked: boolean, count: number) =>
-    updateResource(id, { liked_by_me: liked, like_count: count });
+  const handleLikeUpdate = (
+    id: number,
+    liked: boolean,
+    count: number
+  ) =>
+    updateResource(id, {
+      liked_by_me: liked,
+      like_count: count,
+    });
 
-  const handleStat = (id: number, field: 'view' | 'download') => {
+  const handleStat = (
+    id: number,
+    field: 'view' | 'download'
+  ) => {
     setResourcesCount(field, id);
   };
 
-  const setResourcesCount = (field: 'view' | 'download', id: number) => {
+  const setResourcesCount = (
+    field: 'view' | 'download',
+    id: number
+  ) => {
     const r = resources.find((x) => x.id === id);
+
     if (!r) return;
 
     updateResource(
@@ -151,7 +172,7 @@ export default function HomePage() {
               Advertisement
             </div>
 
-            <div id="container-935809ba104f4f204c73dc7d96805353" />
+            <div id="container-935809ba104f4f204c73dc7d96805353"></div>
 
             <Script
               id="adsterra-home-ad"
@@ -171,13 +192,13 @@ export default function HomePage() {
               {categories.map((c) => (
                 <Link
                   key={c.key}
-                  href={/category/${c.key}}
+                  href={`/category/${c.key}`}
                   className="cat-card"
                 >
                   <span
                     className="cat-icon"
                     style={{
-                      background: ${c.color}18,
+                      background: `${c.color}18`,
                       color: c.color,
                     }}
                   >

@@ -152,7 +152,7 @@ export default function HomePage() {
 
       {!isSearching && (
         <>
-          {/* Adsterra Advertisement */}
+          {/* Adsterra Native Banner */}
           <div
             style={{
               width: '100%',
@@ -175,7 +175,7 @@ export default function HomePage() {
             <div id="container-935809ba104f4f204c73dc7d96805353"></div>
 
             <Script
-              id="adsterra-home-ad"
+              id="adsterra-native-banner"
               src="https://bauval.org/21/935809ba104f4f204c73dc7d96805353"
               strategy="afterInteractive"
               data-cfasync="false"
@@ -257,3 +257,4 @@ export default function HomePage() {
     </div>
   );
 }
+

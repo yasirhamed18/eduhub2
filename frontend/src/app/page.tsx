@@ -29,7 +29,7 @@ export default function HomePage() {
     const t = setTimeout(async () => {
       try {
         const res = await api.get<{ resources: Resource[] }>(
-          /resources?q=${encodeURIComponent(query.trim())}
+         `/resources?q=${encodeURIComponent(query.trim())}`
         );
 
         if (!cancelled) setResults(res.resources);
